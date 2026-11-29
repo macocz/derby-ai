@@ -28,23 +28,12 @@
 - W odpowiedzi końcowej krótko: czy Codex rzeczywiście uczestniczył (rundy, status),
   jakie istotne rozbieżności pozostały, a jeśli wywołanie zawiodło — powiedz to wprost.
 
-# Jira - board IT
+# Folder prywatny
 
-Zadania IT mają zgłoszenia na boardzie https://simteract.atlassian.net/jira/software/projects/IT/boards/31
-(projekt IT). Powiązania folder zadania -> zgłoszenie: `zadania/_jira.md` (źródło główne) oraz linia
-`Jira: IT-NN` w STAN.md. Przypominacz (`scripts\Przypomnij-Zadania.ps1`) pokazuje te numery w raporcie.
-
-- Przy nadpisywaniu STAN.md **zachowaj linię `Jira:`**.
-- Nowe zadanie IT, które ma zgłoszenie: dopisz linię `Jira:` w STAN.md i wiersz w `_jira.md`.
-  Przy dopisywaniu do cudzych STAN.md (np. hurtem) zachowaj datę modyfikacji pliku - przypominacz po niej
-  ocenia, czy zadanie jest stare.
-- Gdy kończysz zadanie powiązane ze zgłoszeniem: zaproponuj Maciejowi zamknięcie zgłoszenia z krótkim
-  komentarzem (co zrobiono, folder). Zmieniaj status, komentuj albo zakładaj zgłoszenia **tylko po jego zgodzie**.
-  Po zamknięciu usuń numer z `_jira.md` i z linii `Jira:` (mapa trzyma tylko otwarte zgłoszenia).
-- Przegląd tygodniowy (w poniedziałek raport przypominacza o nim przypomina, uruchamia go Maciej):
-  porównaj otwarte zgłoszenia z folderami zadań i sesjami, pokaż listę do zamknięcia i nowe tematy z raportu,
-  po zgodzie wprowadź zmiany i zaktualizuj `_jira.md` (data ostatniej synchronizacji).
-- Jirę obsługuj przez REST API z karty Jiry w Chrome (sesja użytkownika); tokenu API nie zakładaj.
+To jest **prywatna** kopia flow z `AI-Wspolpraca`: sprawy osobiste (auta, zakupy, zdrowie,
+wyjazdy, sport itp.). Sprawy firmowe (Simteract, IT, buildserwery, Jira) prowadź w
+`C:\Users\MaciejOczos\AppData\Local\AI-Wspolpraca`. Zmiany w samym flow (AGENTS.md,
+`scripts\Invoke-Codex.ps1`, reguły doboru modelu) warto przenosić do obu folderów.
 
 # Dobór modelu: priorytet jakość i sprawdzanie
 
