@@ -10,6 +10,40 @@ niezależnie je sprawdza. Wersja 1.0.
   albo podważa rekomendację. Niczego nie zmienia - zgłasza uwagi, decyzję podejmuje Claude.
 - Nie musisz prosić o recenzję. Claude sam dobiera poziom zadania i tryb.
 
+### Schemat
+
+```mermaid
+flowchart TD
+    U([Twoje pytanie lub zadanie]) --> P{Claude dobiera poziom}
+    P -->|Szybki| S[Claude odpowiada sam, ze źródłami]
+    P -->|Zwykły lub pełny| Z[Folder zadania: zadanie.md i STAN.md]
+    Z --> T{Tryb}
+
+    T -->|Kod| K1[Claude pisze kod i uruchamia testy]
+    K1 --> K2[Codex recenzuje zmianę]
+
+    T -->|Doradztwo| D1[Claude pisze rekomendację]
+    D1 --> D2[Codex ją podważa i sprawdza fakty]
+
+    T -->|Research| R0[Claude wysyła Codexowi samo pytanie]
+    R0 --> R1[Claude szuka sam]
+    R0 --> R2[Codex szuka niezależnie]
+    R1 --> R3[Claude porównuje oba wyniki]
+    R2 --> R3
+
+    K2 --> O[Claude ocenia każdą uwagę: zasadna czy nie]
+    D2 --> O
+    R3 --> O
+    O --> Q{Potrzebne istotne poprawki?}
+    Q -->|Tak, najwyżej raz| X[Poprawki i druga runda Codexa]
+    X --> O
+    Q -->|Nie| F([Jedna odpowiedź: wynik, udział Codexa, rozbieżności])
+    S --> F
+```
+
+Codex zawsze działa w sandboksie tylko do odczytu i jest wywoływany wyłącznie przez
+`scripts\Invoke-Codex.ps1`. Skrypt zapisuje prompt, raport i logi w folderze zadania.
+
 | Poziom | Kiedy | Codex |
 |---|---|---|
 | Szybki | „co to jest”, pojedynczy fakt | nie |
