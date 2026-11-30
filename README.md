@@ -94,27 +94,13 @@ Instrukcje są pisane pod jedną osobę. Przed użyciem zmień w `CLAUDE.md`:
 
 ## Gdzie ustawia się modele
 
-Każdy uczestnik ma model ustawiany w innym miejscu:
-
-| Kto | Gdzie | Domyślnie w tym repo |
-|---|---|---|
-| Claude prowadzący | menu wyboru modelu i effortu w aplikacji Claude Code (albo `/model` w CLI) | wybierasz sam na sesję |
-| Badacz (pomocnik do zbiórek danych) | `.claude/agents/badacz-sonnet.md`, linie `model:` i `effort:` na górze pliku | `sonnet`, `medium` |
-| Codex (weryfikator) | `~/.codex/config.toml` | to, co masz w swojej konfiguracji Codexa |
-
-Pozostałe ustawienia:
-
-| Co | Gdzie |
+| Kto | Gdzie |
 |---|---|
-| Domyślny effort Claude | `~/.claude/settings.json`, sekcja `modelSettings` |
-| Model Codexa na jedno wywołanie | parametr `-Model` skryptu `Invoke-Codex.ps1` |
-| Limit rund Codexa | zmienna `$MaxRounds` w `scripts/Invoke-Codex.ps1` (domyślnie 2) |
-| Limit czasu Codexa | parametr `-TimeoutMinutes` (domyślnie 30) |
-| Wyszukiwanie w sieci dla Codexa | parametr `-WebSearch on\|off` (domyślnie włączone w Research i Doradztwie, wyłączone w Kodzie) |
+| Claude prowadzący | menu modelu i effortu w aplikacji Claude Code |
+| Badacz | `.claude/agents/badacz-sonnet.md`, linie `model:` i `effort:` |
+| Codex | `~/.codex/config.toml` |
 
-`CLAUDE.md` (sekcje „Dobór modelu” i „Effort i profile sesji”) oraz `PROFILE-MODELI.md`
-niczego nie ustawiają - opisują, kiedy którego modelu i effortu używać. Claude sam swojego
-modelu nie zmienia, może tylko zasugerować zmianę.
+Kiedy którego modelu używać, opisuje `PROFILE-MODELI.md`.
 
 ## Pierwsze użycie
 
