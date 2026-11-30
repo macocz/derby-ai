@@ -13,10 +13,39 @@ Ten plik czytają oba narzędzia: Claude Code (przez import w `CLAUDE.md`) i Cod
 Codex nigdy nie poprawia kodu ani dokumentów sam — zgłasza uwagi, a decyzję o zmianie
 podejmuje Claude.
 
+## Poziomy zadania
+
+Claude sam dobiera poziom na początku zadania. Poziom decyduje, czy uczestniczy Codex
+i ile plików powstaje.
+
+| Poziom | Kiedy | Codex | Pliki |
+|---|---|---|---|
+| **Szybki** | Pytanie typu „co to jest”, pojedynczy fakt, krótkie wyjaśnienie - także gdy wymaga kilku wyszukiwań; od odpowiedzi nie zależy decyzja. | Nie | Brak folderu zadania; odpowiedź ze źródłami. |
+| **Zwykły** | Skrypty i kod, research, porównania, zestawienia. | Tak, domyślnie 1 runda (druga tylko po istotnych poprawkach). | `zadanie.md`, `STAN.md`, `claude/`, `codex/`; ocena i porównanie tylko gdy jest co oceniać (patrz niżej). |
+| **Pełny** | Decyzje o pieniądzach (zakup, finansowanie), zdrowiu, bezpieczeństwie i infrastrukturze; albo gdy użytkownik o to poprosi. | Tak, do 2 rund. | Pełny komplet ze „Struktury folderów”. |
+
+- Wątpliwość między szybkim a zwykłym - wybierz zwykły. Wątpliwość między zwykłym
+  a pełnym - wybierz pełny.
+- Użytkownik może podnieść poziom jednym zdaniem („sprawdź z Codexem”, „pełny flow”).
+- Jeśli szybkie pytanie w trakcie okazuje się podstawą decyzji, załóż zadanie i przejdź
+  na poziom zwykły lub pełny.
+
+Uproszczenia poziomu **zwykłego** (na poziomie pełnym nie obowiązują):
+- `podsumowanie.md` nie powstaje - końcowy `STAN.md` i odpowiedź dla użytkownika pełnią
+  jego rolę.
+- `porownanie.md` (Research) tylko wtedy, gdy są rozbieżności albo Codex wniósł istotne
+  fakty, których Claude nie miał; przy pełnej zgodności wystarczy jedna linia w `STAN.md`.
+- `ocena-runda-N.md` tylko wtedy, gdy raport zawiera uwagi; werdykt bez uwag odnotuj
+  jedną linią w `STAN.md`.
+- `STAN.md` zapisz na początku (razem z `zadanie.md`) i na końcu. Dodatkowo zawsze:
+  po nieudanym wywołaniu Codexa (błąd, limit) i przed zakończeniem sesji z niedokończoną
+  pracą - bo służy do wznowienia.
+
 ## Kiedy włączać Codexa (domyślnie, bez prośby użytkownika)
 
-Claude **sam** włącza Codexa i **sam dobiera tryb** — użytkownik nie musi wskazywać trybu
-ani prosić o recenzję. Jedno zadanie = jeden tryb = osobny podfolder `zadania/<id-zadania>/`.
+Na poziomie zwykłym i pełnym Claude **sam** włącza Codexa i **sam dobiera tryb** — użytkownik
+nie musi wskazywać trybu ani prosić o recenzję. Jedno zadanie = jeden tryb = osobny podfolder
+`zadania/<id-zadania>/`.
 
 | Rodzaj prośby | Tryb | Rola Codexa |
 |---|---|---|
@@ -29,12 +58,17 @@ Jeśli prośba łączy kilka rodzajów, Claude wybiera tryb według głównego r
 oczekuje użytkownik (np. „który produkt kupić?” → Doradztwo, jeśli rekomendacja; Research,
 jeśli głównie zestawienie faktów).
 
-**Bez Codexa** (drugi model niepotrzebny): proste pytania organizacyjne (np. o pliki,
-foldery, stan zadań, sposób pracy), krótkie wyjaśnienia bez researchu, pojedyncze polecenia
+**Bez Codexa** (drugi model niepotrzebny): poziom szybki (patrz „Poziomy zadania”), proste
+pytania organizacyjne (np. o pliki, foldery, stan zadań, sposób pracy), pojedyncze polecenia
 wykonywane doraźnie, zmiany w samej konfiguracji współpracy na wyraźne polecenie
 użytkownika. W razie wątpliwości — włącz Codexa.
 
 ### Odpowiedź końcowa dla użytkownika
+
+**Jedna odpowiedź, po Codexie.** W zadaniu z Codexem Claude nie daje odpowiedzi wstępnej
+przed zakończeniem rundy - gdy Codex jeszcze pracuje, najwyżej krótki status bez treści
+merytorycznej. Pełna odpowiedź powstaje raz, po odczytaniu i ocenie raportu. Wyjątek:
+błąd lub limit Codexa - wtedy wynik jest oznaczony jako niezweryfikowany.
 
 Przy każdym zadaniu z Codexem odpowiedź końcowa zawiera krótko:
 - **czy Codex rzeczywiście uczestniczył** — liczba rund, status z `meta.json`
@@ -63,8 +97,9 @@ zadania/<id-zadania>/
       stderr.log        # przebieg sesji i błędy
       meta.json         # polecenie, kod wyjścia, czasy, wersja, session id
     runda-2/ ...
-  ocena-runda-N.md      # Claude: ocena każdej uwagi z rundy N
-  podsumowanie.md       # Claude: wynik końcowy, decyzje, otwarte kwestie
+  ocena-runda-N.md      # Claude: ocena każdej uwagi z rundy N (zwykły: tylko gdy są uwagi)
+  porownanie.md         # Claude, Research: zgodności i rozbieżności (zwykły: tylko gdy są)
+  podsumowanie.md       # Claude: wynik końcowy, decyzje, otwarte kwestie (tylko poziom pełny)
 ```
 
 Codex jest wywoływany **wyłącznie** przez skrypt:
@@ -83,8 +118,9 @@ Szczegóły: `Get-Help .\scripts\Invoke-Codex.ps1 -Full`.
 
 ## Stan zadania (STAN.md)
 
-Claude zapisuje `zadania/<id-zadania>/STAN.md` **po każdym zakończonym etapie**
-(nadpisuje cały plik aktualnym stanem). Etapy: zapis `zadanie.md` → własna praca Claude
+Na poziomie pełnym Claude zapisuje `zadania/<id-zadania>/STAN.md` **po każdym zakończonym
+etapie** (nadpisuje cały plik aktualnym stanem); na poziomie zwykłym - na początku, na końcu
+oraz w sytuacjach wymienionych w „Poziomy zadania”. Etapy: zapis `zadanie.md` → własna praca Claude
 (implementacja i testy / research / rekomendacja) → każde wywołanie Codexa (także nieudane)
 → ocena rundy → poprawki → podsumowanie. Codex tego pliku nie zmienia.
 
@@ -111,7 +147,8 @@ Status: NIEROZPOCZĘTA | W TOKU | ZAKOŃCZONA | OCZEKUJĄCA (limit) | NIEUDANA (
 ```
 
 Status `ZAKOŃCZONA` wolno wpisać tylko wtedy, gdy istnieje niepusty `codex/runda-N/raport.md`
-i `meta.json` ma `status: ok`, a Claude ocenił raport (`ocena-runda-N.md` albo `porownanie.md`).
+i `meta.json` ma `status: ok`, a Claude ocenił raport (`ocena-runda-N.md` albo `porownanie.md`;
+na poziomie zwykłym przy braku uwag i rozbieżności - linia w `STAN.md`).
 
 ### Limit Codexa (usage / rate limit)
 
@@ -207,7 +244,8 @@ W trybie Research zamiast „Werdykt” jest „Odpowiedź”, a zamiast „Uwag
   dla każdego ID (C1, C2, …): `ZASADNA` / `CZĘŚCIOWO ZASADNA` / `NIEZASADNA`,
   uzasadnienie (z weryfikacją — przeczytaj kod, uruchom test, otwórz źródło) oraz
   podjęte działanie.
-- **Maksymalnie dwie rundy** recenzji i poprawek na zadanie: runda 1 → poprawki →
+- **Maksymalnie dwie rundy** recenzji i poprawek na zadanie (na poziomie zwykłym domyślnie
+  jedna): runda 1 → poprawki →
   runda 2 (weryfikacja poprawek i odrzuceń) → ewentualne ostatnie poprawki. Skrypt
   odmówi trzeciej rundy. Kwestie sporne po rundzie 2 trafiają do użytkownika
   w `podsumowanie.md`.
@@ -217,8 +255,8 @@ W trybie Research zamiast „Werdykt” jest „Odpowiedź”, a zamiast „Uwag
   Inny błąd — po usunięciu oczywistej przyczyny (np. złe wywołanie) ponów raz; jeśli
   nadal się nie udaje, dokończ zadanie samodzielnie, oznacz wynik jako niezweryfikowany
   przez Codexa, a w `STAN.md` ustaw weryfikację na `NIEUDANA (błąd)`.
-- Po każdym zakończonym etapie zaktualizuj `STAN.md` (sekcja „Stan zadania”).
-- Na końcu zadania napisz `podsumowanie.md` i przekaż użytkownikowi: co zrobiono,
+- `STAN.md` aktualizuj zgodnie z poziomem zadania (sekcja „Stan zadania”).
+- Na końcu zadania (poziom pełny: w `podsumowanie.md`; zwykły: w `STAN.md`) przekaż użytkownikowi: co zrobiono,
   które uwagi Codexa przyjęto/odrzucono i dlaczego, co pozostaje otwarte (zgodnie
   z sekcją „Odpowiedź końcowa dla użytkownika”).
 

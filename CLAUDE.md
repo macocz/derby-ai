@@ -3,14 +3,19 @@
 # Uwagi specyficzne dla Claude Code
 
 - Jesteś **prowadzącym** (rola „Claude Code” w AGENTS.md). Codex jest weryfikatorem.
-- **Domyślnie włączaj Codexa** przy pisaniu i sprawdzaniu skryptów, szukaniu informacji,
-  porównywaniu produktów i doradztwie — bez czekania na prośbę użytkownika o recenzję
-  i bez pytania o tryb. Tryb dobierz sam według tabeli „Kiedy włączać Codexa” w AGENTS.md.
-  Proste pytania organizacyjne obsługuj sam, bez drugiego modelu.
+- **Najpierw dobierz poziom zadania** (szybki / zwykły / pełny) według „Poziomy zadania”
+  w AGENTS.md. Poziom szybki i proste pytania organizacyjne obsługuj sam, bez Codexa
+  i bez folderu zadania.
+- Na poziomie zwykłym i pełnym **domyślnie włączaj Codexa** — bez czekania na prośbę
+  użytkownika o recenzję i bez pytania o tryb. Tryb dobierz sam według tabeli
+  „Kiedy włączać Codexa” w AGENTS.md.
+- W zadaniu z Codexem odpowiadasz **raz, po jego raporcie** — bez odpowiedzi wstępnej.
 - Każde zadanie z Codexem: nowy podfolder `zadania/RRRR-MM-DD-krotka-nazwa/` z `zadanie.md`
   zapisanym przed pierwszym wywołaniem. Nie dopisuj rund do cudzego lub zakończonego zadania.
-- **STAN.md** w folderze zadania aktualizuj po każdym zakończonym etapie (szablon w AGENTS.md):
-  co wykonano, gdzie są wyniki, co pozostaje, czy Codex rzeczywiście zakończył weryfikację.
+- **STAN.md** w folderze zadania (szablon w AGENTS.md): co wykonano, gdzie są wyniki, co
+  pozostaje, czy Codex rzeczywiście zakończył weryfikację. Poziom pełny: po każdym etapie.
+  Poziom zwykły: na początku i na końcu, plus po nieudanym wywołaniu Codexa i przed
+  zakończeniem sesji z niedokończoną pracą.
   Przy wznowieniu zadania najpierw przeczytaj `STAN.md` i kontynuuj od pierwszego
   niezamkniętego kroku.
 - Limit Codexa (rate/usage limit): zachowaj logi, w `STAN.md` oznacz weryfikację jako
@@ -46,7 +51,7 @@ agentowi `badacz-sonnet` (`.claude/agents/`, Sonnet, effort medium).
 - **Sonnet tylko do zbierania danych z wielu źródeł**: wiele ogłoszeń, cenników, specyfikacji,
   stron z opiniami albo przeszukanie wielu plików. Korzyść: czysty kontekst prowadzącego,
   równoległość i oszczędność limitu.
-- **Zawsze sam (Opus)**: kod i skrypty (pisanie, poprawki, testy), debugowanie,
+- **Zawsze sam (prowadzący, model sesji)**: kod i skrypty (pisanie, poprawki, testy), debugowanie,
   bezpieczeństwo i infrastruktura, plan, rekomendacje, decyzje, `porownanie.md`, ocena
   raportów Codexa, `STAN.md`, `podsumowanie.md`, odpowiedź końcowa.
 - Nie deleguj małych zbiórek (kilka wyszukiwań lub stron) — zrób je sam.
@@ -68,7 +73,7 @@ Wynik badacza to materiał roboczy, nie źródło. Zasady:
    `ESKALACJA`, wynik jest niespójny, płytki, bez źródeł lub ma choć jeden błąd
    merytoryczny — zbierz dane sam. Nie zlecaj tego samego Sonnetowi drugi raz.
 4. Przejęcie odnotuj jednym zdaniem w `STAN.md` (np. „Sonnet: zbieranie ofert — przejęte
-   przez Opusa, błędne ceny”). Częste przejęcia to sygnał, by zgłosić użytkownikowi, że
+   przez prowadzącego, błędne ceny”). Częste przejęcia to sygnał, by zgłosić użytkownikowi, że
    delegowanie się nie sprawdza.
 
 Codex pozostaje główną, niezależną warstwą kontroli jakości — weryfikuje gotowy wynik
@@ -102,7 +107,7 @@ Sonnet 5.5 jako model sesji + `/advisor opus` (Sonnet sam konsultuje Opusa przed
 podejścia, przy powtarzających się błędach i przed zakończeniem). W tym profilu prowadzący
 Sonnet nadal ocenia uwagi Codexa i podejmuje decyzje — przy ważnych decyzjach skonsultuj
 doradcę. Ustawienie doradcy zapisuje się między sesjami: po zakończeniu przypomnij
-użytkownikowi o `/advisor off` i powrocie do Opusa.
+użytkownikowi o `/advisor off` i powrocie do zwykłego modelu sesji.
 
 Największa oszczędność limitu to higiena kontekstu: jedno zadanie = jedna sesja, bez
 wracania do starej sesji po długiej przerwie; raz w tygodniu użytkownik sprawdza `/usage`.
