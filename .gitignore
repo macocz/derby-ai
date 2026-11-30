@@ -1,0 +1,6 @@
+# Wyniki zadan zostaja tylko na dysku (dane prywatne: zdrowie, finanse)
+zadania/*
+!zadania/_dziennik-badacza.md
+
+# Lokalne ustawienia Claude Code
+.claude/settings.local.json
