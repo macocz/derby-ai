@@ -1,7 +1,7 @@
-# AI-Prywatne - Claude Code + Codex CLI jako para: prowadzący i weryfikator
+# Derby
 
-Zestaw instrukcji i jeden skrypt, dzięki którym Claude Code prowadzi zadanie, a Codex CLI
-niezależnie je sprawdza. Wersja 1.0.
+Claude Code kontra Codex CLI: jeden prowadzi zadanie, drugi niezależnie je sprawdza.
+Zestaw instrukcji i jeden skrypt. Wersja 1.0.
 
 ## Jak to działa
 
@@ -72,7 +72,7 @@ Pełne zasady są w [AGENTS.md](AGENTS.md) (czytają go oba narzędzia) i w
 
 1. Sklonuj repozytorium do własnego folderu:
    ```powershell
-   git clone https://github.com/macocz/AI-Prywatne.git
+   git clone https://github.com/macocz/derby-ai.git
    ```
 2. Sprawdź, czy Codex działa i jest zalogowany:
    ```powershell
