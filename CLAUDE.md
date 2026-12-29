@@ -95,7 +95,7 @@ prowadzącego niezależnie od tego, czy część danych zebrał Sonnet.
 
 Effort ustawia użytkownik w menu aplikacji (Ty swojego nie zmieniasz). Na początku zadania,
 jeśli obecny effort wyraźnie nie pasuje, zasugeruj zmianę jednym zdaniem:
-- **medium** (domyślny dla modeli 5.5; dla Opusa 5.5 ustawiony od 2026-11-21 w
+- **medium** (domyślny dla modeli 5.5; dla Opusa 5.6 ustawiony od 2026-12-22 w
   `~/.claude/settings.json` → `modelSettings`) — zwykłe zadania, organizacja, proste skrypty;
 - **high** — rekomendacje, decyzje zakupowe, ocena spornych uwag Codexa, debugowanie;
 - **xhigh** — bezpieczeństwo, infrastruktura (Direwolf, Cloudflare), trudny debug;
@@ -103,7 +103,7 @@ jeśli obecny effort wyraźnie nie pasuje, zasugeruj zmianę jednym zdaniem:
 Słowo `ultrathink` w aplikacji desktop to tylko prośba o głębszą analizę, nie zmiana effortu.
 
 **Profil B (opcjonalny, na długie rutynowe sesje, tylko gdy użytkownik go wybierze):**
-Sonnet 5.5 jako model sesji + `/advisor opus` (Sonnet sam konsultuje Opusa przed wyborem
+Sonnet 5.6 jako model sesji + `/advisor opus` (Sonnet sam konsultuje Opusa przed wyborem
 podejścia, przy powtarzających się błędach i przed zakończeniem). W tym profilu prowadzący
 Sonnet nadal ocenia uwagi Codexa i podejmuje decyzje — przy ważnych decyzjach skonsultuj
 doradcę. Ustawienie doradcy zapisuje się między sesjami: po zakończeniu przypomnij

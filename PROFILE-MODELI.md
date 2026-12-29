@@ -1,23 +1,23 @@
-# Profile modeli — ściągawka (stan: 2026-11-04, w testach)
+# Profile modeli — ściągawka (stan: 2026-12-29, w testach)
 
 Szczegóły i źródła: `zadania/2026-11-03-dobor-modelu-claude-code/podsumowanie.md`.
 Reguły dla Claude: `CLAUDE.md` (sekcje „Dobór modelu”, „Effort i profile sesji”).
 
 ## Profil A — domyślny
-Opus 5.5 prowadzi. Effort ustawiasz w menu:
+Opus 5.6 prowadzi. Effort ustawiasz w menu:
 - **medium** — zwykłe zadania, organizacja, proste skrypty
 - **high** — rekomendacje, decyzje zakupowe, debugowanie
 - **xhigh** — bezpieczeństwo, infrastruktura (Direwolf, Cloudflare)
 - **max** — nie używać
 
 Duże zbiórki danych → `badacz-sonnet` (Sonnet, medium, bez limitu tur); Claude sprawdza
-fakty u źródła. Codex (high) niezależnie weryfikuje wynik.
+fakty u źródła. Codex (GPT-6.3 Astra, medium) niezależnie weryfikuje wynik.
 
 ## Profil B — opcjonalny, długie rutynowe zadania
 Sonnet prowadzi, Opus jest doradcą (Sonnet sam go pyta przed wyborem podejścia,
 przy powtarzających się błędach i przed oddaniem wyniku). Codex bez zmian.
 
-**Włączenie:** nowa sesja → w menu **Sonnet 5.5** → w czacie `/advisor opus`
+**Włączenie:** nowa sesja → w menu **Sonnet 5.6** → w czacie `/advisor opus`
 **Wyłączenie:** `/advisor off` → w menu z powrotem **Opus** (ustawienie doradcy
 zapisuje się między sesjami — nie zapomnij wyłączyć!)
 

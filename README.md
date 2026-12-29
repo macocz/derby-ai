@@ -94,11 +94,22 @@ Instrukcje są pisane pod jedną osobę. Przed użyciem zmień w `CLAUDE.md`:
 
 ## Gdzie ustawia się modele
 
-| Kto | Gdzie |
-|---|---|
-| Claude prowadzący | menu modelu i effortu w aplikacji Claude Code |
-| Badacz | `.claude/agents/badacz-sonnet.md`, linie `model:` i `effort:` |
-| Codex | `~/.codex/config.toml` |
+Stan na 2026-12-29:
+
+| Kto | Model | Gdzie |
+|---|---|---|
+| Claude prowadzący | Claude Opus 5.6 (premiera 2026-12-21) | menu modelu i effortu w aplikacji Claude Code |
+| Badacz | Claude Sonnet | `.claude/agents/badacz-sonnet.md`, linie `model:` i `effort:` |
+| Codex | GPT-6.3 Astra (premiera 2026-12-11) | `~/.codex/config.toml` |
+
+Ustawienie Codexa w `~/.codex/config.toml`:
+
+```toml
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+```
+
+GPT-6.3 Astra wymaga aktualnego Codex CLI. Ten zestaw działa z wersją 0.177.3.
 
 Kiedy którego modelu używać, opisuje `PROFILE-MODELI.md`.
 
